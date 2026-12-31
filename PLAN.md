@@ -1,6 +1,6 @@
 # Product configurator: plan
 
-Status: approved and built on 2026-12-30, except that the GitHub workflow hasn't run yet because there is no repository. See README.md for how it works and RESULTS.md for measurements.
+Status: approved and built on 2026-12-30. All five milestones are done. See README.md for how it works and RESULTS.md for measurements.
 
 ## The problem
 

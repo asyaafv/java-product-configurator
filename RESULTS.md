@@ -42,4 +42,4 @@ p95 means 95 out of 100 checks were at least this fast.
 ## Checked by hand
 
 - A configuration saved through the API was identical after stopping and restarting the service.
-- The GitHub Actions workflow has not run yet.
+- The first GitHub Actions run passed, with all 47 Java and 19 Python tests, in under a minute: [run 52901628927](https://github.com/asyaafv/java-product-configurator/actions/runs/52901628927).
