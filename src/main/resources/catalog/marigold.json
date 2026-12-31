@@ -1,0 +1,225 @@
+{
+  "product": {
+    "id": "R200",
+    "name": "Marigold R200",
+    "basePriceCents": 145000
+  },
+  "categories": [
+    {
+      "id": "processors",
+      "one": "processor",
+      "many": "processors"
+    },
+    {
+      "id": "memory",
+      "one": "memory module",
+      "many": "memory modules"
+    },
+    {
+      "id": "drives",
+      "one": "drive",
+      "many": "drives"
+    },
+    {
+      "id": "adapters",
+      "one": "adapter",
+      "many": "adapters"
+    },
+    {
+      "id": "power",
+      "one": "power supply",
+      "many": "power supplies"
+    },
+    {
+      "id": "cooling",
+      "one": "cooling option",
+      "many": "cooling options"
+    }
+  ],
+  "parts": [
+    {
+      "id": "CPU-16",
+      "category": "processors",
+      "one": "16-core processor",
+      "many": "16-core processors",
+      "priceCents": 118000
+    },
+    {
+      "id": "CPU-32",
+      "category": "processors",
+      "one": "32-core processor",
+      "many": "32-core processors",
+      "priceCents": 294000
+    },
+    {
+      "id": "MEM-32",
+      "category": "memory",
+      "one": "32 GB memory module",
+      "many": "32 GB memory modules",
+      "priceCents": 16500
+    },
+    {
+      "id": "MEM-64",
+      "category": "memory",
+      "one": "64 GB memory module",
+      "many": "64 GB memory modules",
+      "priceCents": 31000
+    },
+    {
+      "id": "SSD-2",
+      "category": "drives",
+      "one": "2 TB drive",
+      "many": "2 TB drives",
+      "priceCents": 24000
+    },
+    {
+      "id": "SSD-8",
+      "category": "drives",
+      "one": "8 TB drive",
+      "many": "8 TB drives",
+      "priceCents": 89000
+    },
+    {
+      "id": "NET-10",
+      "category": "adapters",
+      "one": "10 Gb network adapter",
+      "many": "10 Gb network adapters",
+      "priceCents": 21000
+    },
+    {
+      "id": "NET-100",
+      "category": "adapters",
+      "one": "100 Gb network adapter",
+      "many": "100 Gb network adapters",
+      "priceCents": 76000
+    },
+    {
+      "id": "CTRL-1",
+      "category": "adapters",
+      "one": "storage controller",
+      "many": "storage controllers",
+      "priceCents": 42000
+    },
+    {
+      "id": "PSU-800",
+      "category": "power",
+      "one": "800 W power supply",
+      "many": "800 W power supplies",
+      "priceCents": 19000
+    },
+    {
+      "id": "PSU-1600",
+      "category": "power",
+      "one": "1600 W power supply",
+      "many": "1600 W power supplies",
+      "priceCents": 33000
+    },
+    {
+      "id": "FAN-HA",
+      "category": "cooling",
+      "one": "high-airflow fan kit",
+      "many": "high-airflow fan kits",
+      "priceCents": 9500
+    }
+  ],
+  "rules": [
+    {
+      "kind": "minimum",
+      "target": "processors",
+      "min": 1,
+      "add": null
+    },
+    {
+      "kind": "limit",
+      "target": "processors",
+      "max": 2
+    },
+    {
+      "kind": "minimum",
+      "target": "memory",
+      "min": 1,
+      "add": null
+    },
+    {
+      "kind": "limit",
+      "target": "memory",
+      "max": 16
+    },
+    {
+      "kind": "limit",
+      "target": "drives",
+      "max": 8
+    },
+    {
+      "kind": "limit",
+      "target": "adapters",
+      "max": 4
+    },
+    {
+      "kind": "requires",
+      "ifTarget": "CPU-32",
+      "ifCount": 1,
+      "needsTarget": "PSU-1600",
+      "needsCount": 1,
+      "add": "PSU-1600"
+    },
+    {
+      "kind": "minimum",
+      "target": "power",
+      "min": 1,
+      "add": "PSU-800"
+    },
+    {
+      "kind": "requires",
+      "ifTarget": "processors",
+      "ifCount": 2,
+      "needsTarget": "power",
+      "needsCount": 2,
+      "add": "PSU-800"
+    },
+    {
+      "kind": "limit",
+      "target": "power",
+      "max": 2
+    },
+    {
+      "kind": "requires",
+      "ifTarget": "SSD-8",
+      "ifCount": 1,
+      "needsTarget": "CTRL-1",
+      "needsCount": 1,
+      "add": "CTRL-1"
+    },
+    {
+      "kind": "requires",
+      "ifTarget": "CTRL-1",
+      "ifCount": 1,
+      "needsTarget": "FAN-HA",
+      "needsCount": 1,
+      "add": "FAN-HA"
+    },
+    {
+      "kind": "requires",
+      "ifTarget": "NET-100",
+      "ifCount": 1,
+      "needsTarget": "FAN-HA",
+      "needsCount": 1,
+      "add": "FAN-HA"
+    },
+    {
+      "kind": "limit",
+      "target": "FAN-HA",
+      "max": 1
+    },
+    {
+      "kind": "excludes",
+      "first": "MEM-32",
+      "second": "MEM-64"
+    },
+    {
+      "kind": "excludes",
+      "first": "PSU-800",
+      "second": "PSU-1600"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Job notes, never committed
+private/
+
+# Build output
+target/
+*.class
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Editor and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
